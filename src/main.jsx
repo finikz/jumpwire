@@ -3,17 +3,17 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 
 const events = [
-  { date: '09.25—09.27', type: '微醺美食', title: '九维美食节｜烤肉派对', text: '周五开烤！九维美食节把烤肉、精酿、艺术和城市里的有趣态度装进一个热闹的中秋周末。不止月饼与团圆，来九维一起吃点好的、喝点开心的。', cover: '/events/event-food-festival.jpg', images: [] },
-  { date: 'VOL.06', type: '人物系列', title: '我有一个朋友', text: '从一次聊天开始，认识一个有趣的人，也认识他/她正在经历的世界。', cover: '/events/event-friend-vol6.jpg', images: ['/events/event-friend-vol5.jpg'] },
-  { date: '06', type: '电影系列', title: '光电效应', text: '把电影放进酒馆，让观众、故事和夜晚在同一张桌子上发生。', cover: '/events/event-worldcup.jpg', images: ['/events/event-optical-effect.jpg'] },
-  { date: '05.30', type: '畅饮夜', title: '欧冠决赛夜', text: '放肆畅饮，大杯整箱，和一群朋友一起看球、喝酒、庆祝。', cover: '/events/event-champions.jpg', images: [] },
+  { date: '09.25—09.27', type: '微醺美食', title: '九维美食节｜烤肉派对', text: '周五开烤！九维美食节把烤肉、精酿、艺术和城市里的有趣态度装进一个热闹的中秋周末。不止月饼与团圆，来九维一起吃点好的、喝点开心的。', cover: '/events/event-food-festival.webp', images: [], startDate: '2026-09-25', endDate: '2026-09-27' },
+  { date: 'VOL.06', type: '人物系列', title: '我有一个朋友', text: '从一次聊天开始，认识一个有趣的人，也认识他/她正在经历的世界。', cover: '/events/event-friend-vol6.webp', images: ['/events/event-friend-vol5.webp'] },
+  { date: '06', type: '电影系列', title: '光电效应', text: '把电影放进酒馆，让观众、故事和夜晚在同一张桌子上发生。', cover: '/events/event-worldcup.webp', images: ['/events/event-optical-effect.webp'] },
+  { date: '05.30', type: '畅饮夜', title: '欧冠决赛夜', text: '放肆畅饮，大杯整箱，和一群朋友一起看球、喝酒、庆祝。', cover: '/events/event-champions.webp', images: [], startDate: '2026-05-30' },
 ]
 
 const englishEvents = [
-  { date: 'SEP 25—27', type: 'FOOD & DRINK', title: 'Jumpwire Food Festival · BBQ Party', text: 'Fire up the grill on Friday. Craft beer, barbecue, art and a little city spirit come together for a lively Mid-Autumn weekend. Come by for good food and a happy drink.', cover: '/events/event-food-festival.jpg', images: [] },
-  { date: 'VOL.06', type: 'PEOPLE', title: 'A Friend of Mine', text: 'One conversation is all it takes to meet someone interesting and discover the world they are living in.', cover: '/events/event-friend-vol6.jpg', images: ['/events/event-friend-vol5.jpg'] },
-  { date: '06', type: 'FILM', title: 'Photoelectric Effect', text: 'We bring films into the taproom, where audiences, stories and the night share the same table.', cover: '/events/event-worldcup.jpg', images: ['/events/event-optical-effect.jpg'] },
-  { date: 'MAY 30', type: 'WATCH PARTY', title: 'UEFA Champions League Final', text: 'Cold beer, big pours and good company for a night of football and celebration.', cover: '/events/event-champions.jpg', images: [] },
+  { date: 'SEP 25—27', type: 'FOOD & DRINK', title: 'Jumpwire Food Festival · BBQ Party', text: 'Fire up the grill on Friday. Craft beer, barbecue, art and a little city spirit come together for a lively Mid-Autumn weekend. Come by for good food and a happy drink.', cover: '/events/event-food-festival.webp', images: [] },
+  { date: 'VOL.06', type: 'PEOPLE', title: 'A Friend of Mine', text: 'One conversation is all it takes to meet someone interesting and discover the world they are living in.', cover: '/events/event-friend-vol6.webp', images: ['/events/event-friend-vol5.webp'] },
+  { date: '06', type: 'FILM', title: 'Photoelectric Effect', text: 'We bring films into the taproom, where audiences, stories and the night share the same table.', cover: '/events/event-worldcup.webp', images: ['/events/event-optical-effect.webp'] },
+  { date: 'MAY 30', type: 'WATCH PARTY', title: 'UEFA Champions League Final', text: 'Cold beer, big pours and good company for a night of football and celebration.', cover: '/events/event-champions.webp', images: [] },
 ]
 
 const fallbackBeers = [
@@ -33,6 +33,7 @@ const englishBeerNames = {
   '金乌': 'Golden Crow',
   '魔都姑娘': 'Shanghai Girl',
   '冇得糖': 'No Sugar',
+  '超干皮尔森': 'Extra Dry Pilsner',
   '爽气': 'Refreshing',
   '跳东湖 拾全拾美': 'Into East Lake: Perfect Ten',
   '外星人': 'Alien',
@@ -198,11 +199,16 @@ const useTapBeers = () => {
     return () => { active = false; window.clearInterval(timer) }
   }, [])
 
+  return tapBeers
+}
+
+// FAQ 只在首页展示，结构化数据也只放在首页。
+const useFaqSchema = (english = false) => {
   useEffect(() => {
     const script = document.createElement('script')
     script.type = 'application/ld+json'
     script.dataset.schema = 'faq-home'
-    const faq = isEnglishPath() ? [...englishFaqItems, ...englishOtherFaqItems] : [...faqItems, ...otherFaqItems]
+    const faq = english ? [...englishFaqItems, ...englishOtherFaqItems] : [...faqItems, ...otherFaqItems]
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -210,9 +216,7 @@ const useTapBeers = () => {
     })
     document.head.appendChild(script)
     return () => script.remove()
-  }, [])
-
-  return tapBeers
+  }, [english])
 }
 
 function PageNav({ english = false }) {
@@ -309,8 +313,8 @@ function MenuPage() {
           <p className="beer-note">到店问问吧台，今天哪一款最适合你。</p>
         </div>
       </section>
-      <section className="menu-image-section"><h2>威士忌</h2><img src="/menu/whisky.jpg" alt="九维精酿威士忌酒单" /></section>
-      <section className="menu-image-section"><h2>无酒精饮品</h2><img src="/menu/non-alcoholic.jpg" alt="九维精酿无酒精饮品酒单" /></section>
+      <section className="menu-image-section"><h2>威士忌</h2><img loading="lazy" decoding="async" src="/menu/whisky.webp" alt="九维精酿威士忌酒单" /></section>
+      <section className="menu-image-section"><h2>无酒精饮品</h2><img loading="lazy" decoding="async" src="/menu/non-alcoholic.webp" alt="九维精酿无酒精饮品酒单" /></section>
       <p className="menu-page-note">酒头、规格和价格会随当天供应情况变化，具体以到店酒单为准。</p>
       <a className="menu-page-cta" href="/about/#visit">查看地址和营业时间</a>
     </div>
@@ -337,14 +341,16 @@ function EventsPage() {
     document.title = '九维活动｜电影、音乐与人物对谈｜JUMPWIRE'
     const oldScript = document.head.querySelector('script[data-schema="events"]')
     oldScript?.remove()
-    if (loadedEvents.length === 0) return undefined
+    // Event 结构化数据必须有 startDate，没有具体日期的系列活动不输出。
+    const datedEvents = loadedEvents.filter((event) => event.startDate)
+    if (datedEvents.length === 0) return undefined
 
     const script = document.createElement('script')
     script.type = 'application/ld+json'
     script.dataset.schema = 'events'
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@graph': loadedEvents.map(buildEventSchema),
+      '@graph': datedEvents.map(buildEventSchema),
     })
     document.head.appendChild(script)
     return () => script.remove()
@@ -355,10 +361,10 @@ function EventsPage() {
     <div className="events-page-inner">
       <header className="events-page-header"><p className="eyebrow">JUMPWIRE · EVENTS</p><h1>九维正在发生</h1><p>电影、音乐、人物对谈和一群愿意坐下来的朋友。</p></header>
       <div className="scene-gallery events-page-gallery">
-        <figure className="scene-feature"><img src="/images/jumpwire-event.jpg?v=20260903b" alt="九维酒馆里的现场活动与观众" /><figcaption>电影、音乐、对谈，和一群愿意坐下来的朋友。</figcaption></figure>
+        <figure className="scene-feature"><img loading="lazy" decoding="async" src="/images/jumpwire-event.webp?v=20260903b" alt="九维酒馆里的现场活动与观众" /><figcaption>电影、音乐、对谈，和一群愿意坐下来的朋友。</figcaption></figure>
         <div className="scene-stack">
-          <figure><img src="/images/jumpwire-about.jpg?v=20260903b" alt="九维酒馆里多人聚会的现场" /><figcaption>一屋子的人，正在交换各自的夜晚。</figcaption></figure>
-          <figure><img src="/images/jumpwire-live.jpg?v=20260903b" alt="九维酒馆里的吉他现场" /><figcaption>音乐让空间继续向外生长。</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="/images/jumpwire-about.webp?v=20260903b" alt="九维酒馆里多人聚会的现场" /><figcaption>一屋子的人，正在交换各自的夜晚。</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="/images/jumpwire-live.webp?v=20260903b" alt="九维酒馆里的吉他现场" /><figcaption>音乐让空间继续向外生长。</figcaption></figure>
         </div>
       </div>
       <div className="events-heading events-page-heading"><h2>近期与往期活动</h2><p>酒馆不是背景，<br />它就是故事的一部分。</p></div>
@@ -373,9 +379,9 @@ function EventsPage() {
           const toggle = () => expandable && setExpandedEvent(expanded ? null : index)
           return <article className={`event-card ${expanded ? 'expanded' : ''} ${expandable ? 'expandable' : ''}`} key={event.title} role={expandable ? 'button' : undefined} tabIndex={expandable ? '0' : undefined} aria-expanded={expandable ? expanded : undefined} onClick={toggle} onKeyDown={(e) => { if (expandable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } }}>
             <div className="event-top"><span>{event.type}</span><b>{event.date}</b></div>
-            <img className="event-cover" src={`${event.cover}?v=20260911`} alt={`${event.title}系列最新活动封面`} />
+            <img loading="lazy" decoding="async" className="event-cover" src={`${event.cover}?v=20260911`} alt={`${event.title}系列最新活动封面`} />
             <h3>{event.title}</h3><p>{event.text}</p>
-            {expanded && <div className="event-images">{event.images.map((image) => <img key={image} src={`${image}?v=20260911`} alt={`${event.title}活动图片`} />)}</div>}
+            {expanded && <div className="event-images">{event.images.map((image) => <img loading="lazy" decoding="async" key={image} src={`${image}?v=20260911`} alt={`${event.title}活动图片`} />)}</div>}
             {expandable && <span className="event-arrow">{expanded ? '−' : '+'}</span>}
           </article>
         })}
@@ -391,6 +397,7 @@ function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
   const tapBeers = useTapBeers()
   const [expandedEvent, setExpandedEvent] = useState(null)
+  useFaqSchema()
 
   useEffect(() => {
     document.title = '九维精酿｜Jumpwire'
@@ -449,10 +456,10 @@ function HomePage() {
         <div className="section-label">01 / WHAT'S HAPPENING</div>
         <div className="scene-heading"><h2>正在发生</h2><p>精酿是入口，<br /><em>相遇在现场发生。</em></p></div>
         <div className="scene-gallery">
-          <figure className="scene-feature"><img src="/images/jumpwire-event.jpg?v=20260903b" alt="九维酒馆里的现场活动与观众" /><figcaption>电影、音乐、对谈，和一群愿意坐下来的朋友。</figcaption></figure>
+          <figure className="scene-feature"><img loading="lazy" decoding="async" src="/images/jumpwire-event.webp?v=20260903b" alt="九维酒馆里的现场活动与观众" /><figcaption>电影、音乐、对谈，和一群愿意坐下来的朋友。</figcaption></figure>
           <div className="scene-stack">
-            <figure><img src="/images/jumpwire-about.jpg?v=20260903b" alt="九维酒馆里多人聚会的现场" /><figcaption>一屋子的人，正在交换各自的夜晚。</figcaption></figure>
-            <figure><img src="/images/jumpwire-live.jpg?v=20260903b" alt="九维酒馆里的吉他现场" /><figcaption>音乐让空间继续向外生长。</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="/images/jumpwire-about.webp?v=20260903b" alt="九维酒馆里多人聚会的现场" /><figcaption>一屋子的人，正在交换各自的夜晚。</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="/images/jumpwire-live.webp?v=20260903b" alt="九维酒馆里的吉他现场" /><figcaption>音乐让空间继续向外生长。</figcaption></figure>
           </div>
         </div>
         <div className="events-heading"><h2>近期与往期活动</h2><p>酒馆不是背景，<br />它就是故事的一部分。</p></div>
@@ -463,9 +470,9 @@ function HomePage() {
             const toggle = () => expandable && setExpandedEvent(expanded ? null : index)
             return <article className={`event-card ${expanded ? 'expanded' : ''} ${expandable ? 'expandable' : ''}`} key={event.title} role={expandable ? 'button' : undefined} tabIndex={expandable ? '0' : undefined} aria-expanded={expandable ? expanded : undefined} onClick={toggle} onKeyDown={(e) => { if (expandable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } }}>
               <div className="event-top"><span>{event.type}</span><b>{event.date}</b></div>
-              <img className="event-cover" src={`${event.cover}?v=20260909`} alt={`${event.title}系列最新活动封面`} />
+              <img loading="lazy" decoding="async" className="event-cover" src={`${event.cover}?v=20260909`} alt={`${event.title}系列最新活动封面`} />
               <h3>{event.title}</h3><p>{event.text}</p>
-              {expanded && <div className="event-images">{event.images.map((image) => <img key={image} src={`${image}?v=20260909`} alt={`${event.title}活动图片`} />)}</div>}
+              {expanded && <div className="event-images">{event.images.map((image) => <img loading="lazy" decoding="async" key={image} src={`${image}?v=20260909`} alt={`${event.title}活动图片`} />)}</div>}
               {expandable && <span className="event-arrow">{expanded ? '−' : '+'}</span>}
             </article>
           })}
@@ -478,7 +485,7 @@ function HomePage() {
           <div><div className="section-label">JUMPWIRE / CRAFT BEER NOTES</div><h2 id="notes-preview-title">精酿笔记</h2></div>
         </div>
         <a className="notes-feature" href="/notes/what-is-craft-beer/">
-          <div className="notes-feature-visual"><img src="/notes/what-is-craft-beer-cover.jpg" alt="金色啤酒杯与麦芽、啤酒花的酒吧静物" /></div>
+          <div className="notes-feature-visual"><img loading="lazy" decoding="async" src="/notes/what-is-craft-beer-cover.webp" alt="金色啤酒杯与麦芽、啤酒花的酒吧静物" /></div>
           <div className="notes-feature-copy"><span>精酿入门 · 2026.09.14</span><h3>当我们喝精酿时，我们在喝什么？</h3><p>水、麦芽、啤酒花与酵母，如何一起写下一杯酒的风味？不必背术语，先认识这支酿造乐队。</p><b>阅读笔记 <span>→</span></b></div>
         </a>
         <a className="section-more" href="/notes/">点击查看更多 <span>↗</span></a>
@@ -490,19 +497,19 @@ function HomePage() {
           <h2>九维 Jumpwire<br /><span>是什么？</span></h2>
           <div className="manifesto-text"><p>九维 Jumpwire 于 2022 年 5 月在广州海珠汾阳里的岭南老宅开业。这里是一间精酿酒馆，也是一处文化空间和社群连接点；我们用精酿、电影、音乐、对谈和活动，让不同的人在同一个夜晚坐到一起。</p><p>精酿是入口，老宅是容器，真正留下来的，是人与人之间发生的连接。</p></div>
         </div>
-        <figure className="section-photo manifesto-photo"><img src="/images/home-manifesto.jpg?v=20260903d" alt="九维酒馆内的放映现场与观众" /><figcaption>一场放映，让陌生人坐到同一间屋子里。</figcaption></figure>
+        <figure className="section-photo manifesto-photo"><img loading="lazy" decoding="async" src="/images/home-manifesto.webp?v=20260903d" alt="九维酒馆内的放映现场与观众" /><figcaption>一场放映，让陌生人坐到同一间屋子里。</figcaption></figure>
         <div className="principles"><article><span>01</span><h3>精酿发酵</h3><p>从清爽到浓郁，让每一次举杯都不重复。</p></article><article><span>02</span><h3>文化发生</h3><p>电影、音乐、对谈和一张愿意留人的桌子。</p></article><article><span>03</span><h3>跨界连接</h3><p>让不同领域的人在同一个夜晚交换灵感。</p></article></div>
       </section>
 
       <section className="season-section shell">
         <div className="season-mark">SEASON<br /><span>HOUSE</span></div>
         <div className="season-copy"><div className="section-label">03 / THE NAME & THE PLACE</div><h2>为什么叫<br /><em>九维 Jumpwire？</em></h2><p>“九维”是多维空间，也接近“久违”的重逢：不同兴趣、不同职业、不同生活方式的人，在这里重新见面、开始认识。</p><p>Jumpwire 是电子电路里的跳线。一次跳接，可能带来意想不到的声音效果；人与人之间的交流也一样，一杯精酿、一场电影、一次聊天，都可能让新的想法突然通电。</p><p>九维位于广州海珠区南田路汾阳里 5 号的思神号文化创意园。青砖、巷子和老宅的尺度，给每个人留出自己的夜晚节奏。</p></div>
-        <figure className="section-photo season-photo"><img src="/images/home-season.jpg?v=20260903b" alt="九维酒馆内的座位与夜晚氛围" /><figcaption>旧屋的尺度，留给每个人自己的节奏。</figcaption></figure>
+        <figure className="section-photo season-photo"><img loading="lazy" decoding="async" src="/images/home-season.webp?v=20260903b" alt="九维酒馆内的座位与夜晚氛围" /><figcaption>旧屋的尺度，留给每个人自己的节奏。</figcaption></figure>
       </section>
 
-      <section className="jumpwire-section"><div className="shell jumpwire-grid"><div><div className="section-label">04 / THE METHOD</div><h2>跳线，<br /><em>更高维度。</em></h2></div><div className="jumpwire-copy"><p><strong>九维</strong>，是多维空间，也是“久违”的重逢。不同维度的人在这里交汇，朋友重新见面，陌生人开始认识。</p><p><strong>Jumpwire</strong>，是电子电路里的跳线。我们相信，跨界交流会让新的 idea 和合作突然通电。</p><p className="jumpwire-quote">“跳线更高维度”——把精酿变成入口，把相遇变成方法。</p></div></div><figure className="section-photo jumpwire-photo shell"><img src="/images/home-jumpwire.jpg?v=20260903b" alt="通往九维酒馆的汾阳里巷道" /><figcaption>穿过汾阳里的巷子，新的连接从这里开始。</figcaption></figure></section>
+      <section className="jumpwire-section"><div className="shell jumpwire-grid"><div><div className="section-label">04 / THE METHOD</div><h2>跳线，<br /><em>更高维度。</em></h2></div><div className="jumpwire-copy"><p><strong>九维</strong>，是多维空间，也是“久违”的重逢。不同维度的人在这里交汇，朋友重新见面，陌生人开始认识。</p><p><strong>Jumpwire</strong>，是电子电路里的跳线。我们相信，跨界交流会让新的 idea 和合作突然通电。</p><p className="jumpwire-quote">“跳线更高维度”——把精酿变成入口，把相遇变成方法。</p></div></div><figure className="section-photo jumpwire-photo shell"><img loading="lazy" decoding="async" src="/images/home-jumpwire.webp?v=20260903b" alt="通往九维酒馆的汾阳里巷道" /><figcaption>穿过汾阳里的巷子，新的连接从这里开始。</figcaption></figure></section>
 
-      <section id="visit" className="visit shell"><div className="visit-card"><div><div className="section-label">05 / COME BY</div><h2>今晚，<br /><em>来坐坐。</em></h2></div><div className="visit-details"><p className="address">广州市海珠区<br />南田路汾阳里 5 号</p><p className="contact"><a href="tel:+8618529200506">18529200506</a>（微信同号）</p><p className="muted">营业时间：周日至周四 20:00—02:00<br />周五、周六 20:00—03:00<br />活动、菜单与营业安排，以现场为准。</p><a href="https://www.amap.com/search?query=%E4%B9%9D%E7%BB%B4Jumpwire%E7%B2%BE%E9%85%BF%E5%95%A4%E9%85%92&amp;city=440100" target="_blank" rel="noreferrer">地图导航 <span>↗</span></a><figure className="section-photo visit-photo"><img src="/images/home-visit.jpg?v=20260903b" alt="九维酒馆内的夜晚空间" /><figcaption>来汾阳里坐坐。</figcaption></figure></div></div></section>
+      <section id="visit" className="visit shell"><div className="visit-card"><div><div className="section-label">05 / COME BY</div><h2>今晚，<br /><em>来坐坐。</em></h2></div><div className="visit-details"><p className="address">广州市海珠区<br />南田路汾阳里 5 号</p><p className="contact"><a href="tel:+8618529200506">18529200506</a>（微信同号）</p><p className="muted">营业时间：周日至周四 20:00—02:00<br />周五、周六 20:00—03:00<br />活动、菜单与营业安排，以现场为准。</p><a href="https://www.amap.com/search?query=%E4%B9%9D%E7%BB%B4Jumpwire%E7%B2%BE%E9%85%BF%E5%95%A4%E9%85%92&amp;city=440100" target="_blank" rel="noreferrer">地图导航 <span>↗</span></a><figure className="section-photo visit-photo"><img loading="lazy" decoding="async" src="/images/home-visit.webp?v=20260903b" alt="九维酒馆内的夜晚空间" /><figcaption>来汾阳里坐坐。</figcaption></figure></div></div></section>
 
       <section className="home-faq shell" aria-labelledby="home-faq-title">
         <div className="home-faq-intro"><div className="section-label">06 / FAQ</div><h2 id="home-faq-title">常见问题</h2><p>关于精酿、活动、地址和今晚来坐坐，先从这里找到答案。</p></div>
@@ -565,10 +572,10 @@ function EnglishEventsPage() {
     <PageNav english />
     <div className="events-page-inner">
       <header className="events-page-header"><p className="eyebrow">JUMPWIRE · EVENTS</p><h1>Happening at JUMPWIRE</h1><p>Films, music, conversations and friends ready to share a table.</p></header>
-      <div className="scene-gallery events-page-gallery"><figure className="scene-feature"><img src="/images/jumpwire-event.jpg?v=20260903b" alt="Guests at a live event in the JUMPWIRE taproom" /><figcaption>Films, music, conversations and a room full of people.</figcaption></figure><div className="scene-stack"><figure><img src="/images/jumpwire-about.jpg?v=20260903b" alt="Friends gathering in the JUMPWIRE taproom" /><figcaption>A room of people sharing their evenings.</figcaption></figure><figure><img src="/images/jumpwire-live.jpg?v=20260903b" alt="Live guitar performance at JUMPWIRE" /><figcaption>Music lets the room grow beyond its walls.</figcaption></figure></div></div>
+      <div className="scene-gallery events-page-gallery"><figure className="scene-feature"><img loading="lazy" decoding="async" src="/images/jumpwire-event.webp?v=20260903b" alt="Guests at a live event in the JUMPWIRE taproom" /><figcaption>Films, music, conversations and a room full of people.</figcaption></figure><div className="scene-stack"><figure><img loading="lazy" decoding="async" src="/images/jumpwire-about.webp?v=20260903b" alt="Friends gathering in the JUMPWIRE taproom" /><figcaption>A room of people sharing their evenings.</figcaption></figure><figure><img loading="lazy" decoding="async" src="/images/jumpwire-live.webp?v=20260903b" alt="Live guitar performance at JUMPWIRE" /><figcaption>Music lets the room grow beyond its walls.</figcaption></figure></div></div>
       <div className="events-heading events-page-heading"><h2>Upcoming & Past Events</h2><p>The taproom is more than a backdrop.<br />It is part of the story.</p></div>
       <a className="event-series-feature" href="/en/events/wo-you-ge-peng-you/"><div><span>FEATURED SERIES · VOL.01—06</span><h3>A Friend of Mine</h3><p>Start with a conversation. Meet an interesting person and learn about the world they are living in.</p></div><strong>Explore the series ↗</strong></a>
-      <div className="event-grid">{englishEvents.map((event, index) => { const expanded = expandedEvent === index; const expandable = event.images.length > 0; const toggle = () => expandable && setExpandedEvent(expanded ? null : index); return <article className={`event-card ${expanded ? 'expanded' : ''} ${expandable ? 'expandable' : ''}`} key={event.title} role={expandable ? 'button' : undefined} tabIndex={expandable ? '0' : undefined} aria-expanded={expandable ? expanded : undefined} onClick={toggle} onKeyDown={(e) => { if (expandable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } }}><div className="event-top"><span>{event.type}</span><b>{event.date}</b></div><img className="event-cover" src={`${event.cover}?v=20260911`} alt={`${event.title} event cover`} /><h3>{event.title}</h3><p>{event.text}</p>{expanded && <div className="event-images">{event.images.map((image) => <img key={image} src={`${image}?v=20260911`} alt={`${event.title} event photo`} />)}</div>}{expandable && <span className="event-arrow">{expanded ? '−' : '+'}</span>}</article> })}</div>
+      <div className="event-grid">{englishEvents.map((event, index) => { const expanded = expandedEvent === index; const expandable = event.images.length > 0; const toggle = () => expandable && setExpandedEvent(expanded ? null : index); return <article className={`event-card ${expanded ? 'expanded' : ''} ${expandable ? 'expandable' : ''}`} key={event.title} role={expandable ? 'button' : undefined} tabIndex={expandable ? '0' : undefined} aria-expanded={expandable ? expanded : undefined} onClick={toggle} onKeyDown={(e) => { if (expandable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } }}><div className="event-top"><span>{event.type}</span><b>{event.date}</b></div><img loading="lazy" decoding="async" className="event-cover" src={`${event.cover}?v=20260911`} alt={`${event.title} event cover`} /><h3>{event.title}</h3><p>{event.text}</p>{expanded && <div className="event-images">{event.images.map((image) => <img loading="lazy" decoding="async" key={image} src={`${image}?v=20260911`} alt={`${event.title} event photo`} />)}</div>}{expandable && <span className="event-arrow">{expanded ? '−' : '+'}</span>}</article> })}</div>
       <p className="events-page-note">Dates, guests and registration details are subject to the latest JUMPWIRE announcements. <a href="/en/events/wo-you-ge-peng-you/">Explore A Friend of Mine</a></p>
       <a className="events-page-cta" href="/en/about/#visit">Plan Your Visit</a>
     </div>
@@ -579,6 +586,7 @@ function EnglishEventsPage() {
 function EnglishHomePage() {
   const tapBeers = useTapBeers()
   const [expandedEvent, setExpandedEvent] = useState(null)
+  useFaqSchema(true)
 
   useEffect(() => { document.title = 'JUMPWIRE Craft Beer | Guangzhou Haizhu' }, [])
 
@@ -586,12 +594,12 @@ function EnglishHomePage() {
     <PageNav english />
     <section id="top" className="hero shell"><div className="hero-copy reveal"><p className="eyebrow">GUANGZHOU · HAIZHU · OPENED MAY 2022</p><h1>Craft Beer<br /><em>JUMPWIRE</em></h1><p className="hero-intro">A meeting place for craft beer and culture. Find fresh beer, music, films, conversations and community events.</p><a className="arrow-button" href="#events">Explore <span>↓</span></a></div><div className="hero-visual reveal delay-1" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-mark"><img src="/brand-logo-jumpwire.png" alt="" /></div><div className="hero-caption">A SMALL PLACE<br />FOR BIG TASTES</div></div></section>
     <section className="beer-section"><div className="beer-panel shell"><div className="beer-heading"><h2>On Tap Today</h2><span>WHAT'S ON TAP FOR TODAY?</span></div><div className="beer-list">{tapBeers.length > 0 ? tapBeers.map((beer, index) => <div className={`beer-row ${index === 0 ? 'featured' : ''}`} key={`${beer.tap}-${beer.name}`}><span className="beer-no">{String(beer.tap).padStart(2, '0')}</span><div className="beer-info"><strong>{beerDisplayName(beer, true)}</strong><span>{beerStyleLabel(beer, true)}</span></div><b>{prices(beer.priceLarge, beer.priceMedium, true) || 'Available'}</b></div>) : <p className="beer-empty">No beers are currently on tap. Please ask our team.</p>}</div><p className="beer-note">Ask our team what they recommend today.</p><a className="section-more" href="/en/menu/">View the menu <span>↗</span></a></div></section>
-    <section id="events" className="events shell"><div className="section-label">01 / WHAT'S HAPPENING</div><div className="scene-heading"><h2>Happening Here</h2><p>Craft beer is the beginning.<br /><em>Connections happen in person.</em></p></div><div className="scene-gallery"><figure className="scene-feature"><img src="/images/jumpwire-event.jpg?v=20260903b" alt="Guests at a JUMPWIRE event" /><figcaption>Films, music, conversations and friends ready to share a table.</figcaption></figure><div className="scene-stack"><figure><img src="/images/jumpwire-about.jpg?v=20260903b" alt="Friends meeting at JUMPWIRE" /><figcaption>A room of people sharing their evenings.</figcaption></figure><figure><img src="/images/jumpwire-live.jpg?v=20260903b" alt="Live music at JUMPWIRE" /><figcaption>Music lets the room grow beyond its walls.</figcaption></figure></div></div><div className="events-heading"><h2>Events at JUMPWIRE</h2><p>The taproom is more than a backdrop.<br />It is part of the story.</p></div><div className="event-grid">{englishEvents.map((event, index) => { const expanded = expandedEvent === index; const expandable = event.images.length > 0; const toggle = () => expandable && setExpandedEvent(expanded ? null : index); return <article className={`event-card ${expanded ? 'expanded' : ''} ${expandable ? 'expandable' : ''}`} key={event.title} role={expandable ? 'button' : undefined} tabIndex={expandable ? '0' : undefined} aria-expanded={expandable ? expanded : undefined} onClick={toggle} onKeyDown={(e) => { if (expandable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } }}><div className="event-top"><span>{event.type}</span><b>{event.date}</b></div><img className="event-cover" src={`${event.cover}?v=20260909`} alt={`${event.title} event cover`} /><h3>{event.title}</h3><p>{event.text}</p>{expanded && <div className="event-images">{event.images.map((image) => <img key={image} src={`${image}?v=20260909`} alt={`${event.title} event photo`} />)}</div>}{expandable && <span className="event-arrow">{expanded ? '−' : '+'}</span>}</article> })}</div><a className="section-more" href="/en/events/">More events <span>↗</span></a></section>
-    <section className="notes-preview shell" aria-labelledby="notes-preview-title"><div className="notes-preview-heading"><div><div className="section-label">JUMPWIRE / CRAFT BEER NOTES</div><h2 id="notes-preview-title">Craft Beer Notes</h2></div></div><a className="notes-feature" href="/en/notes/what-is-craft-beer/"><div className="notes-feature-visual"><img src="/notes/what-is-craft-beer-cover.jpg" alt="A golden beer with malt and hops" /></div><div className="notes-feature-copy"><span>CRAFT BEER BASICS · SEP 14, 2026</span><h3>What Are We Drinking When We Drink Craft Beer?</h3><p>How do water, malt, hops and yeast shape a beer’s flavour? Start with the brewing band, no jargon required.</p><b>Read the note <span>→</span></b></div></a><a className="section-more" href="/en/notes/">Explore all notes <span>↗</span></a></section>
-    <section id="about" className="manifesto shell"><div className="section-label">02 / ABOUT JUMPWIRE</div><div className="manifesto-grid"><h2>What is<br /><span>JUMPWIRE?</span></h2><div className="manifesto-text"><p>JUMPWIRE opened in May 2022 in a Lingnan heritage house in Fenyangli, Haizhu, Guangzhou. It is a craft beer taproom, cultural space and community hub where people come together over craft beer, films, music, conversations and events.</p><p>Craft beer is the beginning. The old house is the setting. What stays with us is the connection between people.</p></div></div><figure className="section-photo manifesto-photo"><img src="/images/home-manifesto.jpg?v=20260903d" alt="A film screening and audience at JUMPWIRE" /><figcaption>A screening brings strangers into the same room.</figcaption></figure><div className="principles"><article><span>01</span><h3>Craft, Fermented</h3><p>From crisp to full-bodied, every pour brings something different.</p></article><article><span>02</span><h3>Culture, In Motion</h3><p>Films, music, conversations and a table that makes room for people.</p></article><article><span>03</span><h3>Connections, Across Fields</h3><p>People from different worlds exchange ideas in the same room.</p></article></div></section>
-    <section className="season-section shell"><div className="season-mark">SEASON<br /><span>HOUSE</span></div><div className="season-copy"><div className="section-label">03 / THE NAME & THE PLACE</div><h2>Why<br /><em>JUMPWIRE?</em></h2><p>“Nine Dimensions” suggests many ways of seeing the world. In Chinese, it also sounds like “long time no see”—a reunion between people with different interests, professions and ways of life.</p><p>A jump wire connects parts of an electronic circuit. One connection can bring an unexpected signal to life. People work the same way: a beer, a film or a conversation can spark a new idea.</p><p>JUMPWIRE is in Sishenhao Creative Park at No. 5 Fenyangli, Nantian Road, Haizhu District, Guangzhou. The old lanes and Lingnan house leave room for everyone to find their own pace.</p></div><figure className="section-photo season-photo"><img src="/images/home-season.jpg?v=20260903b" alt="The evening atmosphere inside JUMPWIRE" /><figcaption>An old house leaves room for everyone’s own rhythm.</figcaption></figure></section>
-    <section className="jumpwire-section"><div className="shell jumpwire-grid"><div><div className="section-label">04 / THE IDEA</div><h2>Connect.<br /><em>Go Further.</em></h2></div><div className="jumpwire-copy"><p><strong>JUMPWIRE</strong> is a connection in an electronic circuit—and a way for people from different worlds to meet. Friends reconnect; strangers get to know each other.</p><p>We believe conversations across disciplines can spark new ideas and collaborations.</p><p className="jumpwire-quote">“A spark across dimensions.” Let craft beer open the door and connection show the way.</p></div></div><figure className="section-photo jumpwire-photo shell"><img src="/images/home-jumpwire.jpg?v=20260903b" alt="The lane leading to JUMPWIRE in Fenyangli" /><figcaption>Walk through Fenyangli. A new connection could start here.</figcaption></figure></section>
-    <section id="visit" className="visit shell"><div className="visit-card"><div><div className="section-label">05 / COME BY</div><h2>Come by<br /><em>tonight.</em></h2></div><div className="visit-details"><p className="address">No. 5 Fenyangli,<br />Nantian Road, Haizhu District,<br />Guangzhou</p><p className="contact"><a href="tel:+8618529200506">+86 185 2920 0506</a> · WeChat</p><p className="muted">Sunday–Thursday: 8 pm–2 am<br />Friday–Saturday: 8 pm–3 am<br />Events, menu and hours may change. Please check with us before your visit.</p><a href="https://www.amap.com/search?query=%E4%B9%9D%E7%BB%B4Jumpwire%E7%B2%BE%E9%85%BF%E5%95%A4%E9%85%92&amp;city=440100" target="_blank" rel="noreferrer">Open map <span>↗</span></a><figure className="section-photo visit-photo"><img src="/images/home-visit.jpg?v=20260903b" alt="The evening space inside JUMPWIRE" /><figcaption>Come and sit a while in Fenyangli.</figcaption></figure></div></div></section>
+    <section id="events" className="events shell"><div className="section-label">01 / WHAT'S HAPPENING</div><div className="scene-heading"><h2>Happening Here</h2><p>Craft beer is the beginning.<br /><em>Connections happen in person.</em></p></div><div className="scene-gallery"><figure className="scene-feature"><img loading="lazy" decoding="async" src="/images/jumpwire-event.webp?v=20260903b" alt="Guests at a JUMPWIRE event" /><figcaption>Films, music, conversations and friends ready to share a table.</figcaption></figure><div className="scene-stack"><figure><img loading="lazy" decoding="async" src="/images/jumpwire-about.webp?v=20260903b" alt="Friends meeting at JUMPWIRE" /><figcaption>A room of people sharing their evenings.</figcaption></figure><figure><img loading="lazy" decoding="async" src="/images/jumpwire-live.webp?v=20260903b" alt="Live music at JUMPWIRE" /><figcaption>Music lets the room grow beyond its walls.</figcaption></figure></div></div><div className="events-heading"><h2>Events at JUMPWIRE</h2><p>The taproom is more than a backdrop.<br />It is part of the story.</p></div><div className="event-grid">{englishEvents.map((event, index) => { const expanded = expandedEvent === index; const expandable = event.images.length > 0; const toggle = () => expandable && setExpandedEvent(expanded ? null : index); return <article className={`event-card ${expanded ? 'expanded' : ''} ${expandable ? 'expandable' : ''}`} key={event.title} role={expandable ? 'button' : undefined} tabIndex={expandable ? '0' : undefined} aria-expanded={expandable ? expanded : undefined} onClick={toggle} onKeyDown={(e) => { if (expandable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } }}><div className="event-top"><span>{event.type}</span><b>{event.date}</b></div><img loading="lazy" decoding="async" className="event-cover" src={`${event.cover}?v=20260909`} alt={`${event.title} event cover`} /><h3>{event.title}</h3><p>{event.text}</p>{expanded && <div className="event-images">{event.images.map((image) => <img loading="lazy" decoding="async" key={image} src={`${image}?v=20260909`} alt={`${event.title} event photo`} />)}</div>}{expandable && <span className="event-arrow">{expanded ? '−' : '+'}</span>}</article> })}</div><a className="section-more" href="/en/events/">More events <span>↗</span></a></section>
+    <section className="notes-preview shell" aria-labelledby="notes-preview-title"><div className="notes-preview-heading"><div><div className="section-label">JUMPWIRE / CRAFT BEER NOTES</div><h2 id="notes-preview-title">Craft Beer Notes</h2></div></div><a className="notes-feature" href="/en/notes/what-is-craft-beer/"><div className="notes-feature-visual"><img loading="lazy" decoding="async" src="/notes/what-is-craft-beer-cover.webp" alt="A golden beer with malt and hops" /></div><div className="notes-feature-copy"><span>CRAFT BEER BASICS · SEP 14, 2026</span><h3>What Are We Drinking When We Drink Craft Beer?</h3><p>How do water, malt, hops and yeast shape a beer’s flavour? Start with the brewing band, no jargon required.</p><b>Read the note <span>→</span></b></div></a><a className="section-more" href="/en/notes/">Explore all notes <span>↗</span></a></section>
+    <section id="about" className="manifesto shell"><div className="section-label">02 / ABOUT JUMPWIRE</div><div className="manifesto-grid"><h2>What is<br /><span>JUMPWIRE?</span></h2><div className="manifesto-text"><p>JUMPWIRE opened in May 2022 in a Lingnan heritage house in Fenyangli, Haizhu, Guangzhou. It is a craft beer taproom, cultural space and community hub where people come together over craft beer, films, music, conversations and events.</p><p>Craft beer is the beginning. The old house is the setting. What stays with us is the connection between people.</p></div></div><figure className="section-photo manifesto-photo"><img loading="lazy" decoding="async" src="/images/home-manifesto.webp?v=20260903d" alt="A film screening and audience at JUMPWIRE" /><figcaption>A screening brings strangers into the same room.</figcaption></figure><div className="principles"><article><span>01</span><h3>Craft, Fermented</h3><p>From crisp to full-bodied, every pour brings something different.</p></article><article><span>02</span><h3>Culture, In Motion</h3><p>Films, music, conversations and a table that makes room for people.</p></article><article><span>03</span><h3>Connections, Across Fields</h3><p>People from different worlds exchange ideas in the same room.</p></article></div></section>
+    <section className="season-section shell"><div className="season-mark">SEASON<br /><span>HOUSE</span></div><div className="season-copy"><div className="section-label">03 / THE NAME & THE PLACE</div><h2>Why<br /><em>JUMPWIRE?</em></h2><p>“Nine Dimensions” suggests many ways of seeing the world. In Chinese, it also sounds like “long time no see”—a reunion between people with different interests, professions and ways of life.</p><p>A jump wire connects parts of an electronic circuit. One connection can bring an unexpected signal to life. People work the same way: a beer, a film or a conversation can spark a new idea.</p><p>JUMPWIRE is in Sishenhao Creative Park at No. 5 Fenyangli, Nantian Road, Haizhu District, Guangzhou. The old lanes and Lingnan house leave room for everyone to find their own pace.</p></div><figure className="section-photo season-photo"><img loading="lazy" decoding="async" src="/images/home-season.webp?v=20260903b" alt="The evening atmosphere inside JUMPWIRE" /><figcaption>An old house leaves room for everyone’s own rhythm.</figcaption></figure></section>
+    <section className="jumpwire-section"><div className="shell jumpwire-grid"><div><div className="section-label">04 / THE IDEA</div><h2>Connect.<br /><em>Go Further.</em></h2></div><div className="jumpwire-copy"><p><strong>JUMPWIRE</strong> is a connection in an electronic circuit—and a way for people from different worlds to meet. Friends reconnect; strangers get to know each other.</p><p>We believe conversations across disciplines can spark new ideas and collaborations.</p><p className="jumpwire-quote">“A spark across dimensions.” Let craft beer open the door and connection show the way.</p></div></div><figure className="section-photo jumpwire-photo shell"><img loading="lazy" decoding="async" src="/images/home-jumpwire.webp?v=20260903b" alt="The lane leading to JUMPWIRE in Fenyangli" /><figcaption>Walk through Fenyangli. A new connection could start here.</figcaption></figure></section>
+    <section id="visit" className="visit shell"><div className="visit-card"><div><div className="section-label">05 / COME BY</div><h2>Come by<br /><em>tonight.</em></h2></div><div className="visit-details"><p className="address">No. 5 Fenyangli,<br />Nantian Road, Haizhu District,<br />Guangzhou</p><p className="contact"><a href="tel:+8618529200506">+86 185 2920 0506</a> · WeChat</p><p className="muted">Sunday–Thursday: 8 pm–2 am<br />Friday–Saturday: 8 pm–3 am<br />Events, menu and hours may change. Please check with us before your visit.</p><a href="https://www.amap.com/search?query=%E4%B9%9D%E7%BB%B4Jumpwire%E7%B2%BE%E9%85%BF%E5%95%A4%E9%85%92&amp;city=440100" target="_blank" rel="noreferrer">Open map <span>↗</span></a><figure className="section-photo visit-photo"><img loading="lazy" decoding="async" src="/images/home-visit.webp?v=20260903b" alt="The evening space inside JUMPWIRE" /><figcaption>Come and sit a while in Fenyangli.</figcaption></figure></div></div></section>
     <section className="home-faq shell" aria-labelledby="home-faq-title"><div className="home-faq-intro"><div className="section-label">06 / FAQ</div><h2 id="home-faq-title">Good to Know</h2><p>Find answers about the beer, events, location and planning a visit.</p></div><div className="home-faq-list">{englishFaqItems.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}<details className="home-faq-group"><summary>More questions</summary><div className="home-faq-group-list">{englishOtherFaqItems.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></details></div></section>
     <SiteFooter english />
   </main>

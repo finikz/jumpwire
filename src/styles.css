@@ -307,3 +307,9 @@ h2 { font-size: clamp(42px, 5.6vw, 74px); line-height: 1.12; letter-spacing: -.0
   .menu-page { padding: 0 0 72px; }.menu-page-header { padding: 58px 18px 40px; }.menu-page-header h1 { font-size: 48px; }.menu-page-item { display: block; }.menu-page-item strong { display: block; margin-top: 12px; }.menu-image-section { margin: 42px 18px 0; }.menu-image-section h2 { font-size: 26px; }.menu-beer-section { padding: 22px 0 30px; }.menu-beer-section .beer-panel { padding: 0 18px; }
   .events-page { padding: 0 18px 72px; }.events-page-header { padding: 27px 0 40px; }.events-page-header h1 { font-size: 52px; }.events-page-list { grid-template-columns: 1fr; }.events-page-item h2 { margin-top: 36px; }.event-series-feature { display: block; padding: 20px; }.event-series-feature strong { display: block; margin-top: 18px; }
 }
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(44px, 16vw, 64px); }
+}
+@media (max-width: 380px) {
+  .nav .brand > span { display: none; }
+}
