@@ -1,7 +1,13 @@
 (() => {
   const excluded = (image) => {
     const source = image.currentSrc || image.src || '';
-    return image.hasAttribute('data-watermark-exempt') || /(?:brand-logo-jumpwire|logo-jumpwire-stamp)\./i.test(source);
+    return (
+      image.hasAttribute('data-watermark-exempt') ||
+      image.classList.contains('event-cover') ||
+      image.classList.contains('event-poster') ||
+      Boolean(image.closest('.series-card, .event-card, .event-detail, .event-images')) ||
+      /(?:brand-logo-jumpwire|logo-jumpwire-stamp)\./i.test(source)
+    );
   };
 
   const states = new Map();

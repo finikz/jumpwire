@@ -8,7 +8,18 @@
     <link rel="canonical" href="https://jumpwire.cn/en/" />
     <link rel="alternate" hreflang="zh-CN" href="https://jumpwire.cn/" />
     <link rel="alternate" hreflang="en" href="https://jumpwire.cn/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://jumpwire.cn/" />
     <link rel="icon" href="/brand-logo-jumpwire.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JUMPWIRE Craft Beer" />
+    <meta property="og:title" content="JUMPWIRE Craft Beer | Guangzhou Haizhu" />
+    <meta property="og:description" content="A craft beer taproom and cultural space in Haizhu, Guangzhou, bringing people together through beer, films, music and community events." />
+    <meta property="og:url" content="https://jumpwire.cn/en/" />
+    <meta property="og:image" content="https://jumpwire.cn/images/home-jumpwire.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JUMPWIRE Craft Beer | Guangzhou Haizhu" />
+    <meta name="twitter:description" content="A craft beer taproom and cultural space in Haizhu, Guangzhou, bringing people together through beer, films, music and community events." />
+    <meta name="twitter:image" content="https://jumpwire.cn/images/home-jumpwire.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -18,6 +29,7 @@
         "alternateName": "九维精酿 JUMPWIRE",
         "description": "A craft beer taproom and cultural space in Haizhu, Guangzhou, bringing people together through beer, films, music and community events.",
         "url": "https://jumpwire.cn/en/",
+        "image": "https://jumpwire.cn/images/home-jumpwire.jpg",
         "telephone": "+86-18529200506",
         "priceRange": "¥¥",
         "address": {
@@ -37,6 +49,14 @@
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"], "opens": "20:00", "closes": "02:00" },
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "20:00", "closes": "03:00" }
         ],
+        "servesCuisine": ["Craft Beer", "IPA", "Wheat Beer", "Fruit Beer", "Draft Beer"],
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Live Performances" },
+          { "@type": "LocationFeatureSpecification", "name": "Music" },
+          { "@type": "LocationFeatureSpecification", "name": "Talks & Conversations" },
+          { "@type": "LocationFeatureSpecification", "name": "Pet Friendly" },
+          { "@type": "LocationFeatureSpecification", "name": "Film Screenings" }
+        ],
         "inLanguage": "en"
       }
     </script>
@@ -44,7 +64,21 @@
     <script src="/language-detection.js"></script>
 </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main>
+          <h1>JUMPWIRE Craft Beer</h1>
+          <p>JUMPWIRE is a craft beer taproom and cultural space in Haizhu, Guangzhou, bringing people together through beer, films, music and community events.</p>
+          <p>Address: No. 5 Fenyangli, Nantian Road, Haizhu District, Guangzhou. Hours: 8:00 pm – 2:00 am (extended to 3:00 am on Fri & Sat).</p>
+          <nav>
+            <a href="/en/events/">Events</a>
+            <a href="/en/menu/">Menu</a>
+            <a href="/en/notes/">Craft Beer Notes</a>
+            <a href="/en/about/">About JUMPWIRE</a>
+          </nav>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

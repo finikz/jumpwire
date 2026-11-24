@@ -13,6 +13,23 @@
 - 适合场景：下班小酌、朋友聚会、约会、认识新朋友、参加文化活动
 - 价格：具体酒款与价格以现场酒单为准
 
+## 交通与到店指引 / Transit & Access
+- 地铁出行：
+  - 广州地铁 2 号线 / 8 号线「昌岗站」C2 / D 出口：步行约 12 分钟或骑行约 5 分钟。
+  - 广州地铁 2 号线「江南西站」A 出口：步行或骑行至南田路汾阳里约 10 分钟。
+  - 广州地铁 2 号线「市二宫站」D 出口：骑行约 6 分钟。
+- 公交出行：
+  - 「南田路站」：停靠 112、113、114、121A、188、226、243、244 等路，下车步行约 200 米。
+  - 「广东药学院站」/「宝岗大道中站」：步行约 5—8 分钟。
+- 步行路线：
+  - 沿南田路找到「汾阳里」门楼牌坊步入，沿青砖内巷前行约 150 米即可抵达「思神号文化创意园」（汾阳里 5、7 号，九维精酿位于 5 号老宅）。
+- 周边商圈：
+  - 邻近海珠江南西商圈、宝岗大道与南田路生活街区。
+- Transit Info (English):
+  - Address: No. 5 Fenyangli, Nantian Road, Haizhu District, Guangzhou (Inside Sishenhao Creative Park).
+  - Metro: Changgang Station (Lines 2 & 8) or Jiangnanxi Station (Line 2), 10–12 min walk or 5 min bike ride.
+  - Walking: Enter the "Fenyangli" lane from Nantian Road and walk ~150m into Sishenhao Creative Park.
+
 ## 可访问页面
 - 首页：https://jumpwire.cn/
 - 关于九维：https://jumpwire.cn/about/
@@ -46,7 +63,14 @@
 - 读完啤酒史，再去精酿吧会发生什么？：https://jumpwire.cn/notes/beer-history-reading/
 - 新手第一次喝精酿怎么点：https://jumpwire.cn/notes/first-craft-beer-order/
 - IPA、小麦啤、果啤有什么区别：https://jumpwire.cn/notes/ipa-wheat-fruit-guide/
-- 关于九维（含常见问题与到店信息）：https://jumpwire.cn/about/
+
+## English Pages / 英文页面
+- English Home: https://jumpwire.cn/en/
+- About JUMPWIRE (Story, FAQ & Visit): https://jumpwire.cn/en/about/
+- Beer Menu: https://jumpwire.cn/en/menu/
+- Events: https://jumpwire.cn/en/events/
+- "A Friend of Mine" Series: https://jumpwire.cn/en/events/wo-you-ge-peng-you/
+- Craft Beer Notes: https://jumpwire.cn/en/notes/
 
 ## 活动说明
 “我有一个朋友”是九维的人物对谈系列，从一次聊天开始，认识一个有趣的人，也认识他或她正在经历的世界。九维还会举办电影放映、音乐现场、讲座、微醺美食等活动。具体期数、嘉宾、日期和报名安排以最新活动发布为准。

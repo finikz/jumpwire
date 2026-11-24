@@ -177,8 +177,8 @@ const sharedStyle = `<style>
 .series-page,.event-detail{max-width:980px}.series-hero{padding:34px 0 56px;border-bottom:1px solid #544638}.series-hero h1{max-width:760px}.series-hero p{max-width:720px}.series-list{display:grid;gap:18px;margin-top:38px}.series-card{display:grid;grid-template-columns:180px 1fr;gap:26px;padding:18px;border:1px solid #544638;background:#1b150f;text-decoration:none;color:#f3eee3;transition:border-color .2s,transform .2s}.series-card:hover{border-color:#f6bf43;transform:translateY(-3px)}.series-card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#100c08}.series-card h2{margin:8px 0 12px;font-size:30px}.series-card .meta,.event-meta{color:#f6bf43;font:12px/1.6 'DM Mono',monospace;letter-spacing:.05em}.series-card p{margin:0;color:#b8ad9f}.event-detail header{padding:34px 0 34px;border-bottom:1px solid #544638}.event-detail header h1{max-width:840px}.event-detail .lede{max-width:780px;font-size:22px;color:#ddd4c7}.event-poster{display:block;width:min(100%,620px);margin:42px auto 54px;border:1px solid #544638;background:#100c08}.event-detail h2{margin-top:44px}.event-detail ul{padding-left:1.3em}.event-detail li{margin:10px 0}.event-note{padding:16px;border-left:2px solid #f6bf43;color:#b8ad9f}.event-navigation{display:flex;justify-content:space-between;gap:18px;margin-top:56px;padding-top:24px;border-top:1px solid #544638}.event-navigation a{max-width:48%;text-decoration:none}.event-navigation span{display:block;color:#a79d90;font-size:13px;margin-bottom:4px}.event-navigation strong{font-size:16px}@media(max-width:640px){.series-card{grid-template-columns:104px 1fr;gap:16px;padding:12px}.series-card h2{font-size:21px;margin:4px 0 8px}.series-card p{font-size:14px;line-height:1.65}.event-detail .lede{font-size:18px}.event-navigation{display:block}.event-navigation a{display:block;max-width:none;margin-top:18px}}
 </style>`
 
-const header = `<nav class="site-nav" aria-label="网站导航"><a class="site-brand" href="/" aria-label="九维精酿首页"><img src="/brand-logo-jumpwire.png" alt="" /><span>九维精酿<small>JUMPWIRE CRAFT BEER</small></span></a><div class="site-nav-links"><a href="/">首页</a><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/notes/">精酿笔记</a></div></nav>`
-const footer = `<footer class="site-footer"><span>跳线更高维度 · © 2026 九维精酿 JUMPWIRE</span><nav aria-label="页脚导航"><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/about/">关于九维</a></nav></footer>`
+const header = `<header><nav class="site-nav" aria-label="网站导航"><a class="site-brand" href="/" aria-label="九维精酿首页"><img src="/brand-logo-jumpwire.png" alt="九维精酿 Logo" /><span>九维精酿<small>JUMPWIRE CRAFT BEER</small></span></a><div class="site-nav-links"><a href="/">首页</a><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/notes/">精酿笔记</a><a href="/en/events/wo-you-ge-peng-you/">EN</a></div></nav></header>`
+const footer = `<footer class="site-footer"><span>跳线更高维度 · © 2026 九维精酿 JUMPWIRE</span><nav aria-label="页脚导航"><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/notes/">精酿笔记</a><a href="/about/">关于九维</a></nav></footer>`
 
 const documentHtml = ({ title, description, canonical, schema, body }) => `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/seo-page.css"><link rel="stylesheet" href="/about/about.css">${sharedStyle}<title>${escapeHtml(title)}</title><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body>${header}${body}${footer}<script src="/image-watermark.js" defer></script></body></html>`
@@ -189,7 +189,19 @@ const seriesItems = [...events].reverse().map((event, index) => `<a class="serie
 const itemList = [...events].reverse().map((event, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'Event', '@id': `${siteUrl}/events/wo-you-ge-peng-you/${event.slug}/#event`, name: `我有一个朋友 · ${event.guest}：${event.theme}`, url: `${siteUrl}/events/wo-you-ge-peng-you/${event.slug}/`, image: `${siteUrl}${event.cover}` } }))
 
 const seriesBody = `<main class="series-page"><a class="back" href="/events/">← 返回活动列表</a><header class="series-hero"><p class="eyebrow">JUMPWIRE · EVENT SERIES</p><h1>我有一个朋友</h1><p>从一次聊天开始，认识一个有趣的人，也认识他或她正在经历的世界。</p><p>这是九维精酿 JUMPWIRE 的人物对谈系列。我们邀请不同领域的人坐下来，聊工作、选择、变化、兴趣和那些不一定适合被写进简历的部分。</p></header><section><h2>期数档案</h2><p class="muted">按期数倒序排列。点击每张卡片，查看嘉宾、主题与活动信息。</p><div class="series-list">${seriesItems}</div></section><p class="event-note">具体期数、嘉宾、时间和报名安排，以九维最新发布为准。活动地点：广州市海珠区南田路汾阳里 5 号。</p></main>`
-const seriesSchemaGraph = { '@context': 'https://schema.org', '@graph': [seriesSchema, { '@type': 'ItemList', name: '我有一个朋友活动期数', itemListElement: itemList }] }
+const seriesSchemaGraph = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${seriesUrl}#page`,
+  name: '我有一个朋友｜九维精酿 JUMPWIRE 人物对谈系列',
+  description: '我有一个朋友是九维精酿 JUMPWIRE 的人物对谈系列。查看吖史 Esther、Vika、阿泽、郭大雄、Kelly、Olivia Mo 等嘉宾的每期档案。',
+  url: seriesUrl,
+  mainEntity: seriesSchema,
+  hasPart: {
+    '@type': 'ItemList',
+    itemListElement: itemList,
+  },
+}
 fs.writeFileSync(path.join(seriesPath, 'index.html'), documentHtml({ title: '我有一个朋友｜九维精酿 JUMPWIRE 人物对谈系列', description: '我有一个朋友是九维精酿 JUMPWIRE 的人物对谈系列。查看吖史 Esther、Vika、阿泽、郭大雄、Kelly、Olivia Mo 等嘉宾的每期档案。', canonical: seriesUrl, schema: seriesSchemaGraph, body: seriesBody }))
 
 for (const [index, event] of events.entries()) {
