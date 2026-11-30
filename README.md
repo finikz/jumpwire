@@ -15,4 +15,4 @@ npm run dev
 npm run build
 ```
 
-The build creates `dist/`, which contains the site ready to serve from a static web root. The prebuild steps generate the English pages and browser-language detection script. Site images, standalone pages, and other public assets live in `public/`.
+The build creates `dist/`, which contains the site ready to serve from a static web root. The prebuild steps generate the English pages and shared Google Tag Manager script. Site images, standalone pages, and other public assets live in `public/`.
