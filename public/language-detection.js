@@ -1,4 +1,6 @@
 (() => {
+  // Keep the production GA4 property free of preview and local traffic.
+  if (window.location.hostname !== 'jumpwire.cn' || document.getElementById('jumpwire-gtm')) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   function gtag() { window.dataLayer.push(arguments); }
