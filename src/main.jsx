@@ -698,7 +698,7 @@ function EnglishMenuPage() {
   const tapBeers = useTapBeers()
 
   useEffect(() => {
-    document.title = 'Beer Menu | JUMPWIRE Guangzhou'
+    document.title = 'Craft Beer Menu | JUMPWIRE, Haizhu Guangzhou'
     document.head.querySelector('script[data-schema="menu-en"]')?.remove()
     if (!tapBeers.length) return undefined
 
@@ -722,7 +722,7 @@ function EnglishMenuPage() {
     <PageNav english />
     <main className="menu-page">
       <div className="menu-page-inner">
-        <header className="menu-page-header"><p className="eyebrow">JUMPWIRE · GUANGZHOU · HAIZHU</p><h1>Beer Menu</h1><p>From crisp to full-bodied, every pour brings something different.</p></header>
+        <header className="menu-page-header"><p className="eyebrow">JUMPWIRE · GUANGZHOU · HAIZHU</p><h1>Craft Beer Menu</h1><p>See what’s on tap at JUMPWIRE in Fenyangli, Haizhu, Guangzhou.</p></header>
         <section className="beer-section menu-beer-section"><div className="beer-panel">
           <div className="beer-heading"><h2>On Tap Today</h2><span>WHAT'S ON TAP FOR TODAY?</span></div>
           <div className="beer-list">{tapBeers.length > 0 ? tapBeers.map((beer, index) => <div className={`beer-row ${index === 0 ? 'featured' : ''}`} key={`${beer.tap}-${beer.name}`}><span className="beer-no">{String(beer.tap).padStart(2, '0')}</span><div className="beer-info"><strong>{beerDisplayName(beer, true)}</strong>{' '}<span>{beerStyleLabel(beer, true)}</span></div><b>{prices(beer.priceLarge, beer.priceMedium, true) || 'Available'}</b></div>) : <p className="beer-empty">No beers are currently on tap. Please ask our team.</p>}</div>
