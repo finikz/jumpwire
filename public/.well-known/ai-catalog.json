@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agentready.org/schemas/ai-catalog.v1.json",
+  "version": "1.0",
+  "site": {
+    "name": "九维精酿 JUMPWIRE",
+    "url": "https://jumpwire.cn/",
+    "description": "九维精酿 JUMPWIRE 是广州海珠汾阳里的一间精酿酒馆与文化空间，提供鲜酿啤酒、电影、音乐、人物对谈和社群活动。"
+  },
+  "resources": [
+    {
+      "rel": "llms-txt",
+      "url": "https://jumpwire.cn/llms.txt",
+      "type": "text/plain; charset=utf-8",
+      "title": "Curated LLM index of JUMPWIRE pages and venue facts"
+    },
+    {
+      "rel": "sitemap",
+      "url": "https://jumpwire.cn/sitemap.xml",
+      "type": "application/xml",
+      "title": "Canonical XML Sitemap"
+    },
+    {
+      "rel": "menu",
+      "url": "https://jumpwire.cn/menu/",
+      "type": "text/html; charset=utf-8",
+      "title": "九维精酿当日鲜酿酒单 / Craft Beer Menu"
+    },
+    {
+      "rel": "events",
+      "url": "https://jumpwire.cn/events/",
+      "type": "text/html; charset=utf-8",
+      "title": "九维活动 / JUMPWIRE Events"
+    },
+    {
+      "rel": "documentation",
+      "url": "https://jumpwire.cn/notes/",
+      "type": "text/html; charset=utf-8",
+      "title": "九维精酿笔记 / Craft Beer Notes"
+    },
+    {
+      "rel": "about",
+      "url": "https://jumpwire.cn/about/",
+      "type": "text/html; charset=utf-8",
+      "title": "关于九维精酿 JUMPWIRE / About & Visit"
+    }
+  ]
+}

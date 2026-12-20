@@ -178,10 +178,13 @@ const sharedStyle = `<style>
 </style>`
 
 const header = `<header><nav class="site-nav" aria-label="网站导航"><a class="site-brand" href="/" aria-label="九维精酿首页"><img src="/brand-logo-jumpwire.png" alt="九维精酿 Logo" /><span>九维精酿<small>JUMPWIRE CRAFT BEER</small></span></a><div class="site-nav-links"><a href="/">首页</a><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/notes/">精酿笔记</a><a href="/en/events/wo-you-ge-peng-you/">EN</a></div></nav></header>`
-const footer = `<footer class="site-footer"><span>跳线更高维度 · © 2026 九维精酿 JUMPWIRE</span><nav aria-label="页脚导航"><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/notes/">精酿笔记</a><a href="/about/">关于九维</a></nav></footer>`
+const footer = `<footer class="site-footer"><span>跳线更高维度 · © 2026 九维精酿 JUMPWIRE</span><nav aria-label="页脚导航"><a href="/menu/">酒单</a><a href="/events/">活动</a><a href="/notes/">精酿笔记</a><a href="/about/">关于九维</a><a href="/llms.txt">LLMs.txt</a></nav></footer>`
 
-const documentHtml = ({ title, description, canonical, schema, body }) => `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/seo-page.css"><link rel="stylesheet" href="/about/about.css">${sharedStyle}<title>${escapeHtml(title)}</title><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body>${header}${body}${footer}<script src="/image-watermark.js" defer></script></body></html>`
+const documentHtml = ({ title, description, canonical, image = '/images/home-jumpwire.jpg', schema, body }) => {
+  const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><link rel="ai-catalog" href="/.well-known/ai-catalog.json"><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index"><meta property="og:type" content="website"><meta property="og:site_name" content="九维精酿 JUMPWIRE"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${escapeHtml(fullImage)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}"><meta name="twitter:image" content="${escapeHtml(fullImage)}"><link rel="stylesheet" href="/seo-page.css"><link rel="stylesheet" href="/about/about.css">${sharedStyle}<title>${escapeHtml(title)}</title><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body>${header}${body}${footer}<script src="/image-watermark.js" defer></script></body></html>`
+}
 
 const dateText = (event) => event.timeLabel ? `${event.dateLabel} · ${event.timeLabel}` : event.dateLabel
 
@@ -202,7 +205,7 @@ const seriesSchemaGraph = {
     itemListElement: itemList,
   },
 }
-fs.writeFileSync(path.join(seriesPath, 'index.html'), documentHtml({ title: '我有一个朋友｜九维精酿 JUMPWIRE 人物对谈系列', description: '我有一个朋友是九维精酿 JUMPWIRE 的人物对谈系列。查看吖史 Esther、Vika、阿泽、郭大雄、Kelly、Olivia Mo 等嘉宾的每期档案。', canonical: seriesUrl, schema: seriesSchemaGraph, body: seriesBody }))
+fs.writeFileSync(path.join(seriesPath, 'index.html'), documentHtml({ title: '我有一个朋友｜九维精酿 JUMPWIRE 人物对谈系列', description: '我有一个朋友是九维精酿 JUMPWIRE 的人物对谈系列。查看吖史 Esther、Vika、阿泽、郭大雄、Kelly、Olivia Mo 等嘉宾的每期档案。', canonical: seriesUrl, image: `${posterBase}/vol-06-olivia-mo.jpg`, schema: seriesSchemaGraph, body: seriesBody }))
 
 for (const [index, event] of events.entries()) {
   const eventUrl = `${seriesUrl}${event.slug}/`
@@ -213,7 +216,7 @@ for (const [index, event] of events.entries()) {
   const navigation = `<nav class="event-navigation" aria-label="系列期数导航">${older ? `<a href="/events/wo-you-ge-peng-you/${older.slug}/"><span>上一期</span><strong>VOL.${older.vol} · ${escapeHtml(older.guest)}</strong></a>` : '<span></span>'}${newer ? `<a href="/events/wo-you-ge-peng-you/${newer.slug}/"><span>下一期</span><strong>VOL.${newer.vol} · ${escapeHtml(newer.guest)}</strong></a>` : '<a href="/events/wo-you-ge-peng-you/"><span>返回系列</span><strong>查看全部期数 →</strong></a>'}</nav>`
   const body = `<main class="event-detail"><a class="back" href="/events/wo-you-ge-peng-you/">← 返回“我有一个朋友”系列</a><header><p class="eyebrow">JUMPWIRE · VOL.${event.vol}</p><h1>${escapeHtml(event.theme)}</h1><p class="lede">${escapeHtml(event.description)}</p></header><img class="event-poster" src="${event.cover}" alt="我有一个朋友第 ${event.vol} 期，嘉宾 ${escapeHtml(event.guest)} 的活动海报"><section><h2>嘉宾是谁</h2><p>${escapeHtml(event.intro)}</p></section><section><h2>这期聊什么</h2><ul>${pointsHtml}</ul></section><section><h2>现场亮点</h2><p class="muted">暂未整理现场亮点。</p></section><section><h2>来九维坐坐</h2><p>活动结束了，话题没有结束。九维精酿 JUMPWIRE 位于广州市海珠区南田路汾阳里 5 号，欢迎到店继续聊。</p><a class="cta" href="/about/#visit">查看到店信息 ↗</a></section>${navigation}</main>`
   fs.mkdirSync(path.join(seriesPath, event.slug), { recursive: true })
-  fs.writeFileSync(path.join(seriesPath, event.slug, 'index.html'), documentHtml({ title: `我有一个朋友 · ${event.guest}：${event.theme}｜九维精酿 JUMPWIRE`, description: event.description, canonical: eventUrl, schema, body }))
+  fs.writeFileSync(path.join(seriesPath, event.slug, 'index.html'), documentHtml({ title: `我有一个朋友 · ${event.guest}：${event.theme}｜九维精酿 JUMPWIRE`, description: event.description, canonical: eventUrl, image: event.cover, schema, body }))
 }
 
 console.log(`Generated ${events.length + 1} pages.`)

@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/build-english-pages.mjs && node scripts/inject-language-detection.mjs",
+    "predev": "node scripts/prerender-main-pages.mjs && node scripts/build-english-pages.mjs && node scripts/inject-language-detection.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-english-pages.mjs && node scripts/inject-language-detection.mjs",
+    "prebuild": "node scripts/prerender-main-pages.mjs && node scripts/build-english-pages.mjs && node scripts/inject-language-detection.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
